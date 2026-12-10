@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .delay-75 {
+    animation-delay: 75ms;
+  }
+  .delay-150 {
+    animation-delay: 150ms;
+  }
+  .delay-225 {
+    animation-delay: 225ms;
+  }
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-white border border-stone-200/90 rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)];
+  }
+  .input-field {
+    @apply w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 transition-colors duration-150 focus:outline-none focus:border-amber-800 focus:ring-2 focus:ring-amber-700/15;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-stone-900 text-stone-50 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-stone-800 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.99] disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-white text-stone-800 border border-stone-300 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-stone-50 hover:border-stone-400 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
